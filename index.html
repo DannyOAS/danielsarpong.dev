@@ -3,56 +3,404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Daniel Sarpong</title>
-    <meta name="description" content="DevOps Engineer, Cybersecurity Professional, and Data Analytics enthusiast based in Toronto, Canada">
+    <title>Daniel Sarpong | DevOps Engineer & Cybersecurity Specialist</title>
+    <meta name="description" content="DevOps Engineer, Cybersecurity Professional, and Dashboard Architect based in Toronto, Canada">
     
     <!-- Tailwind CSS -->
-    <link href="css/style.css?v=3" rel="stylesheet">
-    <style>
-        /* Temporary fix for missing Tailwind classes */
-        .mt-16 { margin-top: 4rem; }
-        .mt-20 { margin-top: 5rem; }
-        .mt-32 { margin-top: 8rem; }
-        @media (min-width: 640px) {
-            .sm\:mt-28 { margin-top: 7rem; }
-            .sm\:mt-36 { margin-top: 9rem; }
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a', // Navy blue
+                        accent: '#1e3a8a', // Navy blue
+                        navy: {
+                            50: '#eff6ff',
+                            100: '#dbeafe', 
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a', // Main navy
+                            950: '#172554'
+                        },
+                        ivory: {
+                            50: '#fffffe',
+                            100: '#fffff9',
+                            200: '#fffff0',
+                            300: '#fffef7',
+                            400: '#fffcf0',
+                            500: '#fffbf0', // Main ivory
+                            600: '#f5f2e8',
+                            700: '#e8e2d1',
+                            800: '#d4c9a8',
+                            900: '#b8a882'
+                        },
+                        warm: '#1e3a8a', // Using navy instead of amber
+                        success: '#059669', // Darker green that works with navy
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                    }
+                }
+            }
         }
-        @media (min-width: 768px) {
-            .md\:mt-20 { margin-top: 5rem; }
-            .md\:mt-32 { margin-top: 8rem; }
-            .md\:mt-40 { margin-top: 10rem; }
-        }
-        @media (min-width: 1024px) {
-            .lg\:mt-24 { margin-top: 6rem; }
-        }
-    </style>
+    </script>
     
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
-</head>
-<body class="bg-white text-neutral-800">
-    <!-- Skip Navigation -->
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-primary text-white px-4 py-2 rounded">Skip to main content</a>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+            to { box-shadow: 0 0 30px rgba(59, 130, 246, 0.6); }
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #1e3a8a, #172554, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-glow:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1), 0 0 0 1px rgba(30, 58, 138, 0.1);
+            transform: translateY(-8px);
+        }
+        
+        .skill-glow {
+            box-shadow: 0 0 20px rgba(30, 58, 138, 0.2);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #fffbf0;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #172554;
+        }
+        
+        /* New styles for interactive projects section */
+        .modal-backdrop {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.8);
+        }
+        
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 0.5rem;
+        }
+        
+        .gallery-image {
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .tech-tag {
+            transition: all 0.3s ease;
+        }
+        
+        .tech-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.3);
+        }
+        
+        .demo-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .demo-button:hover::before {
+            left: 100%;
+        }
+        
+        /* Custom scrollbar for modal */
+        .modal-content::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .modal-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(30, 58, 138, 0.6);
+            border-radius: 4px;
+        }
+        
+        .modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(30, 58, 138, 0.8);
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate-slide-in {
+            animation: slideInUp 0.6s ease-out forwards;
+        }
+        
+        .filter-button.active {
+            background: linear-gradient(135deg, #1e3a8a, #172554);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Interactive Contact Form Styles */
+        .contact-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .input-group {
+            position: relative;
+        }
+        
+        .input-group input,
+        .input-group textarea {
+            transition: all 0.3s ease;
+        }
+        
+        .input-group label {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            color: #d1d5db;
+        }
+        
+        .input-group textarea + label {
+            top: 20px;
+            transform: none;
+        }
+        
+        .input-group input:focus + label,
+        .input-group input:not(:placeholder-shown) + label,
+        .input-group textarea:focus + label,
+        .input-group textarea:not(:placeholder-shown) + label {
+            top: 8px;
+            transform: translateY(0) scale(0.85);
+            color: #1e3a8a;
+            font-weight: 500;
+        }
+        
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .submit-button {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .submit-button:hover::before {
+            left: 100%;
+        }
+        
+        .social-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .availability-indicator {
+            position: relative;
+        }
+        
+        .availability-indicator::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: -12px;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: #059669;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        .notification {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .loader {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid #1e3a8a;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            width: 8px;
+            height: 8px;
+            background: #1e3a8a;
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: linear-gradient(to bottom, #1e3a8a, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-ivory-500 text-navy-900 font-display">
     <!-- Navigation -->
-    <nav class="sticky top-0 z-40 bg-white border-b border-neutral-200">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 md:h-20">
-                <a href="#home" class="text-xl font-display font-bold text-primary">Daniel Sarpong</a>
+    <nav class="fixed top-0 w-full z-50 glass-effect border-b border-white/20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="#home" class="text-2xl font-bold gradient-text">Daniel Sarpong</a>
                 
                 <!-- Desktop Navigation -->
-                <div class="hidden md:flex space-x-8">
-                    <a href="#home" class="nav-link text-neutral-600 hover:text-primary transition-colors">Home</a>
-                    <a href="#about" class="nav-link text-neutral-600 hover:text-primary transition-colors">About</a>
-                    <a href="#projects" class="nav-link text-neutral-600 hover:text-primary transition-colors">Projects</a>
-                    <a href="#skills" class="nav-link text-neutral-600 hover:text-primary transition-colors">Skills</a>
-                    <a href="#contact" class="nav-link text-neutral-600 hover:text-primary transition-colors">Contact</a>
+                <div class="hidden md:flex space-x-10">
+                    <a href="#home" class="nav-link text-navy-700 hover:text-accent transition-all duration-300 font-medium">Home</a>
+                    <a href="#about" class="nav-link text-navy-700 hover:text-accent transition-all duration-300 font-medium">About</a>
+                    <a href="#projects" class="nav-link text-navy-700 hover:text-accent transition-all duration-300 font-medium">Projects</a>
+                    <a href="#skills" class="nav-link text-navy-700 hover:text-accent transition-all duration-300 font-medium">Skills</a>
+                    <a href="#contact" class="nav-link text-navy-700 hover:text-accent transition-all duration-300 font-medium">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-accent hover:bg-navy-800 text-white px-6 py-3 rounded-full font-medium transition-all duration-300 shadow-lg hover:shadow-xl">
+                        Let's Connect
+                    </a>
                 </div>
                 
                 <!-- Mobile Menu Button -->
-                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-neutral-600 hover:text-primary hover:bg-neutral-100" aria-label="Open menu">
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-navy-700 hover:text-accent hover:bg-white/20" aria-label="Open menu">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                     </svg>
@@ -60,534 +408,1505 @@
             </div>
             
             <!-- Mobile Navigation -->
-            <div id="mobile-menu" class="hidden md:hidden pb-4">
-                <a href="#home" class="block py-2 text-neutral-600 hover:text-primary transition-colors">Home</a>
-                <a href="#about" class="block py-2 text-neutral-600 hover:text-primary transition-colors">About</a>
-                <a href="#projects" class="block py-2 text-neutral-600 hover:text-primary transition-colors">Projects</a>
-                <a href="#skills" class="block py-2 text-neutral-600 hover:text-primary transition-colors">Skills</a>
-                <a href="#contact" class="block py-2 text-neutral-600 hover:text-primary transition-colors">Contact</a>
+            <div id="mobile-menu" class="hidden md:hidden pb-6">
+                <div class="space-y-4">
+                    <a href="#home" class="block text-navy-700 hover:text-accent transition-colors font-medium">Home</a>
+                    <a href="#about" class="block text-navy-700 hover:text-accent transition-colors font-medium">About</a>
+                    <a href="#projects" class="block text-navy-700 hover:text-accent transition-colors font-medium">Projects</a>
+                    <a href="#skills" class="block text-navy-700 hover:text-accent transition-colors font-medium">Skills</a>
+                    <a href="#contact" class="block text-navy-700 hover:text-accent transition-colors font-medium">Contact</a>
+                </div>
             </div>
         </div>
     </nav>
-    
-    <main id="main">
-        <!-- Hero Section -->
-        <section id="home" class="min-h-screen flex items-center relative overflow-hidden">
-            <!-- Background Pattern -->
-            <div class="absolute inset-0 opacity-5">
-                <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%231e3a8a" fill-opacity="1"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
-            </div>
-            
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="max-w-4xl mx-auto text-center">
-                    <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-primary mb-4 sm:mb-6 animate-fade-in">
-                        Hello, I'm Daniel Sarpong
-                    </h1>
-                    <p class="text-lg sm:text-xl md:text-2xl text-neutral-600 mb-3 sm:mb-4 animate-slide-up">
-                        DevOps Engineer | Cybersecurity Specialist | Dashboard Architect
-                    </p>
-                    <p class="text-base sm:text-lg text-neutral-600 mb-6 sm:mb-8 animate-slide-up max-w-2xl mx-auto">
-                        I build <span class="text-primary font-semibold">secure</span> and <span class="text-accent font-semibold">scalable</span> SaaS applications, specializing in healthcare systems and AI-integrated dashboards.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up animation-delay-200">
-                        <a href="#projects" class="inline-block px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors shadow-soft hover:shadow-soft-lg">
-                            View My Work
-                        </a>
-                        <a href="#contact" class="inline-block px-8 py-3 bg-white text-primary border-2 border-primary rounded-lg hover:bg-neutral-50 transition-colors">
-                            Get In Touch
-                        </a>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2">
-                <div class="w-6 h-10 border-2 border-neutral-300 rounded-full flex justify-center">
-                    <div class="w-1 h-3 bg-neutral-400 rounded-full mt-2 animate-bounce"></div>
-                </div>
-            </div>
-        </section>
-        
-        <!-- About Section -->
-        <div class="mt-20 sm:mt-28 md:mt-32">
-            <section id="about" class="py-20 sm:py-24 md:py-32 bg-neutral-50">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-6xl mx-auto">
-                    <div class="text-center mb-16 md:mb-20">
-                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary mb-4">About Me</h2>
-                        <div class="w-24 h-1 bg-primary mx-auto"></div>
-                    </div>
-                    
-                    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-md overflow-hidden border border-gray-100">
-                        <div class="md:flex">
-                            <div class="flex-shrink-0 bg-neutral-50" style="width: 200px;">
-                                <img src="/assets/images/profile.jpg"
-                                     alt="Daniel Sarpong"
-                                     class="w-full h-full object-cover">
-                            </div>
-                            <div class="p-8">
-                                <div class="uppercase tracking-wide text-sm text-accent font-semibold">DevOps Engineer & Security Specialist</div>
-                                <h3 class="mt-1 text-2xl font-semibold text-gray-800">Daniel Sarpong</h3>
-                                <p class="mt-2 text-gray-600 leading-relaxed">
-                                    I'm not your typical tech professional – I'm a builder at heart who transforms complex business challenges into elegant digital solutions. 
-                                    With a unique blend of cybersecurity expertise, DevOps mastery, and a passion for creating intuitive dashboards, 
-                                    I bridge the gap between security, functionality, and user experience. From architecting AI-powered healthcare systems 
-                                    to developing comprehensive SaaS platforms that serve thousands of users, I thrive on projects that push boundaries.
-                                </p>
 
-                                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div class="flex items-start">
-                                        <svg class="h-5 w-5 text-accent mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                        <p class="text-gray-600">Cybersecurity expertise in zero-trust architectures</p>
-                                    </div>
-                                    <div class="flex items-start">
-                                        <svg class="h-5 w-5 text-accent mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                        <p class="text-gray-600">DevOps mastery with 99.9% uptime achievement</p>
-                                    </div>
-                                    <div class="flex items-start">
-                                        <svg class="h-5 w-5 text-accent mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                        <p class="text-gray-600">Dashboard architecture for real-time healthcare systems</p>
-                                    </div>
-                                    <div class="flex items-start">
-                                        <svg class="h-5 w-5 text-accent mr-2 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                                        </svg>
-                                        <p class="text-gray-600">AI integration and SaaS platform development</p>
-                                    </div>
-                                </div>
-                                
-                                <p class="mt-6 text-gray-600">
-                                    Currently driving innovation as a <span class="font-semibold text-accent">DevOps Associate at Northern Health Innovations</span>, 
-                                    where I'm helping revolutionize healthcare technology one deployment at a time.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden bg-gradient-to-br from-ivory-500 via-ivory-400 to-white">
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-navy-200/20 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-navy-300/20 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-navy-400/20 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
         </div>
         
-        <!-- Projects Section -->
-        <div class="mt-20 sm:mt-28 md:mt-32">
-            <section id="projects" class="py-20 sm:py-24 md:py-32">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-7xl mx-auto">
-                    <div class="text-center mb-16 md:mb-20">
-                        <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary mb-4">Featured Projects</h2>
-                        <div class="w-24 h-1 bg-primary mx-auto mb-6"></div>
-                        <p class="text-neutral-600 max-w-3xl mx-auto">From AI-powered education platforms to comprehensive healthcare systems, each project represents my commitment to building solutions that matter.</p>
-                    </div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Main Title -->
+                <div class="mb-8 animate-fade-in">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        <span class="block text-navy-900">Hello, I'm</span>
+                        <span class="block gradient-text">Daniel Sarpong</span>
+                    </h1>
+                    <p class="text-xl lg:text-2xl text-navy-700 font-light max-w-3xl mx-auto leading-relaxed">
+                        DevOps Engineer • Cybersecurity Specialist • Dashboard Architect
+                    </p>
                 </div>
                 
-                <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                    <!-- Project Card 1 - EMR System -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-primary/10 to-accent/10 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-primary/5 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">Comprehensive EMR System</h3>
-                            <p class="text-neutral-600 mb-4">Architected a full-scale Electronic Medical Records system with real-time healthcare dashboards, serving 10,000+ patients. Features include appointment scheduling, patient history tracking, and predictive analytics for better healthcare outcomes.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Healthcare Tech</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">Real-time Dashboards</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">HIPAA Compliant</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">Impact: 40% reduction in patient wait times</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 2 - AI School ERP -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-accent/20 to-warm/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-accent/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">AI-Integrated School ERP</h3>
-                            <p class="text-neutral-600 mb-4">Developed a revolutionary ERP system for educational institutions with built-in AI capabilities. Features intelligent attendance tracking, automated grade predictions, and personalized learning path recommendations for 5,000+ students.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">AI/ML</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">Education Tech</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">SaaS Platform</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">20+ schools transformed digitally</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 3 - AI Tutoring System -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-warm/20 to-primary/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-warm/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">AI Student Tutoring Platform</h3>
-                            <p class="text-neutral-600 mb-4">Built a standalone AI tutoring system that adapts to individual learning styles. Uses NLP to understand student queries and provides personalized explanations, practice problems, and progress tracking.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">GPT Integration</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">Machine Learning</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">EdTech</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">85% improvement in student performance</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 4 - Booking System -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-primary/20 to-warm/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-primary/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">Comprehensive Booking System</h3>
-                            <p class="text-neutral-600 mb-4">Engineered a multi-tenant booking platform handling 50,000+ monthly reservations. Features real-time availability, automated confirmations, payment integration, and dynamic pricing algorithms.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Microservices</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">Real-time Sync</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">Stripe API</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">99.9% uptime achievement</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 5 - Mobile Apps -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-accent/20 to-primary/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-accent/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">Cross-Platform Mobile Apps</h3>
-                            <p class="text-neutral-600 mb-4">Developed and deployed 15+ iOS and Android applications ranging from healthcare companions to financial dashboards. Specialized in creating intuitive, secure mobile experiences with offline capabilities.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">React Native</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">iOS/Android</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">Flutter</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">100K+ total downloads</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Project Card 6 - Security Projects -->
-                    <div class="bg-white rounded-xl shadow-soft hover:shadow-soft-lg transition-all duration-300 overflow-hidden group">
-                        <div class="aspect-video bg-gradient-to-br from-warm/20 to-accent/20 relative overflow-hidden">
-                            <div class="absolute inset-0 bg-warm/10 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold text-primary mb-2">Security Infrastructure Suite</h3>
-                            <p class="text-neutral-600 mb-4">Developed comprehensive security solutions including a Python-based IDS, automated vulnerability scanners, and incident response dashboards. Currently securing infrastructure at Northern Health Innovations.</p>
-                            <div class="flex flex-wrap gap-2 mb-4">
-                                <span class="px-2 py-1 bg-primary/10 text-primary rounded text-xs">Python</span>
-                                <span class="px-2 py-1 bg-accent/10 text-accent rounded text-xs">DevSecOps</span>
-                                <span class="px-2 py-1 bg-warm/10 text-warm rounded text-xs">Zero Trust</span>
-                            </div>
-                            <p class="text-sm text-neutral-600 mt-2">0 security breaches maintained</p>
-                        </div>
-                    </div>
+                <!-- Description -->
+                <div class="mb-12 animate-slide-up" style="animation-delay: 0.3s;">
+                    <p class="text-lg lg:text-xl text-navy-600 max-w-3xl mx-auto leading-relaxed mb-6">
+                        I transform complex business challenges into <span class="text-accent font-semibold">secure</span>, 
+                        <span class="text-navy-800 font-semibold">scalable</span> digital solutions that drive real impact.
+                    </p>
                 </div>
                 
-                <!-- My Specialization Section -->
-                <div class="mt-24 sm:mt-28 md:mt-32 py-16 bg-gradient-to-r from-primary/5 via-accent/5 to-warm/5 rounded-3xl">
-                    <div class="max-w-4xl mx-auto px-8">
-                        <h3 class="text-2xl font-display font-bold text-center mb-8 pt-4">
-                            What Makes Me Different
-                        </h3>
-                        <div class="grid md:grid-cols-2 gap-8">
-                            <div class="text-center">
-                                <h4 class="text-xl font-semibold text-primary mb-2">Dashboard Specialist</h4>
-                                <p class="text-neutral-600">I don't just build dashboards – I craft <span class="font-semibold">data experiences</span>. From real-time healthcare metrics to AI-powered analytics, I transform complex data into actionable insights that drive million-dollar decisions.</p>
-                            </div>
-                            <div class="text-center">
-                                <h4 class="text-xl font-semibold text-accent mb-2">SaaS Architecture Expert</h4>
-                                <p class="text-neutral-600">Specialized in building <span class="font-semibold">scalable multi-tenant</span> applications that serve thousands while maintaining sub-second response times. My SaaS solutions don't just work – they scale effortlessly.</p>
-                            </div>
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-6 justify-center animate-slide-up" style="animation-delay: 0.6s;">
+                    <a href="#projects" class="bg-accent hover:bg-navy-800 text-white px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                        View My Work
+                    </a>
+                    <a href="#contact" class="bg-white hover:bg-ivory-400 text-navy-800 px-8 py-4 rounded-full text-lg font-medium transition-all duration-300 shadow-xl hover:shadow-2xl border border-navy-200 transform hover:-translate-y-1">
+                        Get In Touch
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="mt-20 grid grid-cols-2 lg:grid-cols-4 gap-8 animate-slide-up" style="animation-delay: 0.9s;">
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-accent mb-2">10K+</div>
+                        <div class="text-navy-600 font-medium">Patients Served</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-accent mb-2">99.9%</div>
+                        <div class="text-navy-600 font-medium">Uptime</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-accent mb-2">15+</div>
+                        <div class="text-navy-600 font-medium">Mobile Apps</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl lg:text-4xl font-bold text-accent mb-2">100K+</div>
+                        <div class="text-navy-600 font-medium">Downloads</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-navy-300 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-navy-400 rounded-full mt-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl lg:text-5xl font-bold gradient-text mb-6">About Me</h2>
+                    <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                    <p class="text-xl text-navy-600 max-w-3xl mx-auto">
+                        Building the future of secure, scalable technology solutions
+                    </p>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <!-- Image Side -->
+                    <div class="relative">
+                        <div class="relative z-10">
+                            <img src="/assets/images/profile.jpg" 
+                                 alt="Daniel Sarpong" 
+                                 class="w-full h-96 lg:h-[500px] object-cover rounded-3xl shadow-2xl">
                         </div>
-                        <div class="mt-8 text-center">
-                            <p class="text-lg text-neutral-700 font-medium">
-                                "I believe technology should be <span class="text-primary font-bold">invisible</span> to users but <span class="text-accent font-bold">invaluable</span> to businesses."
+                        <!-- Background decoration -->
+                        <div class="absolute -top-6 -left-6 w-full h-full bg-gradient-to-br from-accent/20 to-warm/20 rounded-3xl -z-10"></div>
+                    </div>
+                    
+                    <!-- Content Side -->
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-3xl font-bold text-navy-900 mb-4">
+                                More Than Just a Developer
+                            </h3>
+                            <p class="text-lg text-navy-600 leading-relaxed mb-6">
+                                I'm a digital architect who bridges the gap between complex cybersecurity requirements 
+                                and user-friendly experiences. My unique blend of DevOps mastery and security expertise 
+                                allows me to build systems that are not just functional, but <span class="text-accent font-semibold">fortress-secure</span> 
+                                and <span class="text-navy-800 font-semibold">lightning-fast</span>.
                             </p>
                         </div>
-                    </div>
-                </div>
-                
-                <!-- Experience Section -->
-                <div class="mt-32 sm:mt-36 md:mt-40 max-w-4xl mx-auto">
-                    <h3 class="text-2xl font-display font-semibold text-primary mb-8 mt-16 md:mt-20 lg:mt-24">Professional Journey</h3>
-                    <div class="space-y-6">
-                        <div class="bg-white rounded-lg p-6 shadow-soft border-l-4 border-primary transform hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-lg font-semibold text-primary">DevOps Associate</h4>
-                            <p class="text-neutral-600 mb-2">Northern Health Innovations Inc • Toronto, Canada • March 2025 - Present</p>
-                            <p class="text-sm text-neutral-600">Revolutionizing healthcare technology through secure, scalable infrastructure and AI-integrated solutions.</p>
-                        </div>
-                        <div class="bg-white rounded-lg p-6 shadow-soft border-l-4 border-accent transform hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-lg font-semibold text-primary">SOC Analyst</h4>
-                            <p class="text-neutral-600 mb-2">Riipen • Remote • October 2024 - January 2025</p>
-                            <p class="text-sm text-neutral-600">Reduced incident response time by 30% through automated workflows and proactive threat hunting.</p>
-                        </div>
-                        <div class="bg-white rounded-lg p-6 shadow-soft border-l-4 border-warm transform hover:scale-105 transition-transform duration-300">
-                            <h4 class="text-lg font-semibold text-primary">Systems Security Analyst</h4>
-                            <p class="text-neutral-600 mb-2">Group22 Inc • Florida, USA • June 2021 - March 2024</p>
-                            <p class="text-sm text-neutral-600">Maintained 95% first-call resolution rate while securing infrastructure for 150+ users.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-        </section>
-        </div>
-        
-        <!-- Skills Section -->
-        <div class="mt-20 sm:mt-28 md:mt-32">
-            <section id="skills" class="py-20 sm:py-24 md:py-32 bg-neutral-50">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 md:mb-20">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary mb-4">Skills & Technologies</h2>
-                    <div class="w-24 h-1 bg-primary mx-auto"></div>
-                </div>
-                
-                <div class="max-w-4xl mx-auto">
-                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
-                        <!-- Cybersecurity Skills -->
-                        <div class="bg-white rounded-xl p-6 shadow-soft">
-                            <h3 class="text-xl font-semibold text-primary mb-6 flex items-center">
-                                <span class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center mr-3">
-                                    <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <title>Lock icon</title>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        
+                        <!-- Key Points -->
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
                                     </svg>
-                                </span>
-                                Cybersecurity
-                            </h3>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">Network Security & Monitoring</span>
-                                        <span class="text-sm text-neutral-600">90%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-primary h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">Incident Response & Forensics</span>
-                                        <span class="text-sm text-neutral-600">85%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-accent h-2 rounded-full" style="width: 85%"></div>
-                                    </div>
+                                    <h4 class="font-semibold text-navy-800 mb-1">Healthcare Technology Pioneer</h4>
+                                    <p class="text-navy-600">Architecting HIPAA-compliant systems serving 10,000+ patients with real-time dashboards</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-navy-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-navy-700" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
                                 </div>
                                 <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">Vulnerability Assessment</span>
-                                        <span class="text-sm text-neutral-600">88%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-warm h-2 rounded-full" style="width: 88%"></div>
-                                    </div>
+                                    <h4 class="font-semibold text-navy-800 mb-1">AI Integration Expert</h4>
+                                    <p class="text-navy-600">Leading the charge in AI-powered educational platforms transforming 20+ schools</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-8 h-8 bg-success/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                    <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-navy-800 mb-1">Zero-Trust Security Architect</h4>
+                                    <p class="text-navy-600">Maintaining perfect security records with 0 breaches across all managed infrastructure</p>
                                 </div>
                             </div>
                         </div>
                         
-                        <!-- Technical Skills -->
-                        <div class="bg-white rounded-xl p-6 shadow-soft">
-                            <h3 class="text-xl font-semibold text-primary mb-6 flex items-center">
-                                <span class="w-8 h-8 bg-accent/10 rounded-full flex items-center justify-center mr-3">
-                                    <svg class="w-5 h-5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <title>Code icon</title>
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-                                    </svg>
-                                </span>
-                                Programming & Systems
-                            </h3>
-                            <div class="space-y-4">
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">Python & Scripting</span>
-                                        <span class="text-sm text-neutral-600">85%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">Linux/Windows Administration</span>
-                                        <span class="text-sm text-neutral-600">90%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-accent h-2 rounded-full" style="width: 90%"></div>
-                                    </div>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between mb-1">
-                                        <span class="text-sm font-medium text-neutral-700">SQL & Database Management</span>
-                                        <span class="text-sm text-neutral-600">80%</span>
-                                    </div>
-                                    <div class="w-full bg-neutral-200 rounded-full h-2">
-                                        <div class="bg-warm h-2 rounded-full" style="width: 80%"></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <!-- Additional Skills -->
-                    <div class="mt-8 bg-white rounded-xl p-6 shadow-soft">
-                        <h3 class="text-xl font-semibold text-primary mb-4">Security Tools & Technologies</h3>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Wireshark</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Nmap</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Splunk</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Metasploit</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">OpenVAS</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Kali Linux</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">SIEM</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">NIST 800-53</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">MITRE ATT&CK</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Git & GitHub</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Docker</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">Java</span>
-                            <span class="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-lg">C++</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Certifications -->
-                    <div class="mt-8 bg-white rounded-xl p-6 shadow-soft">
-                        <h3 class="text-xl font-semibold text-primary mb-4">Certifications</h3>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div class="border-l-4 border-primary pl-4">
-                                <p class="font-semibold text-neutral-800">CompTIA Security+</p>
-                                <p class="text-sm text-neutral-600">Industry-standard cybersecurity certification</p>
-                            </div>
-                            <div class="border-l-4 border-accent pl-4">
-                                <p class="font-semibold text-neutral-800">Fortinet NSE</p>
-                                <p class="text-sm text-neutral-600">Network Security Support Engineer</p>
-                            </div>
-                            <div class="border-l-4 border-warm pl-4">
-                                <p class="font-semibold text-neutral-800">Google Project Management</p>
-                                <p class="text-sm text-neutral-600">Professional Certificate</p>
-                            </div>
-                            <div class="border-l-4 border-primary pl-4">
-                                <p class="font-semibold text-neutral-800">IBM Data Analytics V2</p>
-                                <p class="text-sm text-neutral-600">Professional Certificate</p>
-                            </div>
+                        <!-- Current Role -->
+                        <div class="bg-gradient-to-r from-navy-50 to-ivory-400 rounded-2xl p-6 border border-navy-200">
+                            <h4 class="font-semibold text-navy-800 mb-2">Currently at Northern Health Innovations</h4>
+                            <p class="text-navy-600">
+                                Leading DevOps initiatives and revolutionizing healthcare technology infrastructure 
+                                one deployment at a time.
+                            </p>
                         </div>
                     </div>
                 </div>
             </div>
-            </div>
-        </section>
         </div>
-        
-        <!-- Contact Section -->
-        <div class="mt-20 sm:mt-28 md:mt-32">
-            <section id="contact" class="py-20 sm:py-24 md:py-32">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16 md:mb-20">
-                    <h2 class="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-primary mb-4">Get In Touch</h2>
-                    <div class="w-24 h-1 bg-primary mx-auto"></div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 bg-ivory-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-4xl lg:text-5xl font-bold gradient-text mb-6">Featured Projects</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-xl text-navy-600 max-w-3xl mx-auto">
+                    Interactive showcases of real-world solutions - explore demos, view galleries, and see the impact
+                </p>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <button class="filter-button active px-6 py-3 rounded-full bg-white text-navy-700 font-medium shadow-lg hover:shadow-xl transition-all duration-300" data-filter="all">
+                    All Projects
+                </button>
+                <button class="filter-button px-6 py-3 rounded-full bg-white text-navy-700 font-medium shadow-lg hover:shadow-xl transition-all duration-300" data-filter="healthcare">
+                    Healthcare
+                </button>
+                <button class="filter-button px-6 py-3 rounded-full bg-white text-navy-700 font-medium shadow-lg hover:shadow-xl transition-all duration-300" data-filter="ai">
+                    AI/ML
+                </button>
+                <button class="filter-button px-6 py-3 rounded-full bg-white text-navy-700 font-medium shadow-lg hover:shadow-xl transition-all duration-300" data-filter="mobile">
+                    Mobile
+                </button>
+                <button class="filter-button px-6 py-3 rounded-full bg-white text-navy-700 font-medium shadow-lg hover:shadow-xl transition-all duration-300" data-filter="security">
+                    Security
+                </button>
+            </div>
+            
+            <!-- Projects Grid -->
+            <div class="grid lg:grid-cols-2 gap-8 mb-16">
+                <!-- Featured Project 1 - EMR System -->
+                <div class="project-card bg-white rounded-3xl overflow-hidden shadow-xl" data-category="healthcare">
+                    <!-- Project Images Carousel -->
+                    <div class="relative h-80 bg-gradient-to-br from-blue-500 to-purple-600 overflow-hidden">
+                        <div class="project-carousel absolute inset-0">
+                            <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop" alt="EMR Dashboard" class="carousel-image active w-full h-full object-cover transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=600&fit=crop" alt="Patient Records" class="carousel-image w-full h-full object-cover transition-all duration-500 absolute inset-0 opacity-0">
+                            <img src="https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&h=600&fit=crop" alt="Analytics View" class="carousel-image w-full h-full object-cover transition-all duration-500 absolute inset-0 opacity-0">
+                        </div>
+                        
+                        <!-- Carousel Controls -->
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors active" data-index="0"></button>
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-index="1"></button>
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-index="2"></button>
+                        </div>
+                        
+                        <!-- Project Badge -->
+                        <div class="absolute top-6 left-6">
+                            <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                                🏥 Healthcare Technology
+                            </span>
+                        </div>
+                        
+                        <!-- Live Demo Badge -->
+                        <div class="absolute top-6 right-6">
+                            <span class="bg-success/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-medium flex items-center">
+                                <span class="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></span>
+                                Live Demo Available
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-navy-900 mb-4">Comprehensive EMR System</h3>
+                        <p class="text-navy-600 mb-6 leading-relaxed">
+                            Revolutionary Electronic Medical Records platform serving 10,000+ patients with real-time analytics, 
+                            predictive health insights, and seamless workflow automation. HIPAA-compliant with 99.9% uptime.
+                        </p>
+                        
+                        <!-- Tech Stack -->
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="tech-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">React</span>
+                            <span class="tech-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">Node.js</span>
+                            <span class="tech-tag bg-purple-100 text-purple-700 px-3 py-1 rounded-full text-sm font-medium">PostgreSQL</span>
+                            <span class="tech-tag bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-medium">Redis</span>
+                            <span class="tech-tag bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full text-sm font-medium">AWS</span>
+                        </div>
+                        
+                        <!-- Project Stats -->
+                        <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-ivory-400 rounded-2xl">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-accent">10K+</div>
+                                <div class="text-xs text-navy-600">Patients</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-success">99.9%</div>
+                                <div class="text-xs text-navy-600">Uptime</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-navy-800">40%</div>
+                                <div class="text-xs text-navy-600">Efficiency ↑</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Action Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="demo-button flex-1 bg-accent hover:bg-navy-800 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center" 
+                                    onclick="openDemo('emr-demo')">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                Live Demo
+                            </button>
+                            <button class="flex-1 bg-white hover:bg-ivory-400 text-navy-800 px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-navy-200 flex items-center justify-center"
+                                    onclick="openProjectModal('emr-project')">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                                View Details
+                            </button>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="max-w-2xl mx-auto">
-                    <div class="bg-white rounded-xl p-8 shadow-soft">
-                        <p class="text-center text-neutral-600 mb-4">
-                            I'm always interested in hearing about new opportunities and projects. Feel free to reach out!
+                <!-- Featured Project 2 - AI School ERP -->
+                <div class="project-card bg-white rounded-3xl overflow-hidden shadow-xl" data-category="ai">
+                    <div class="relative h-80 bg-gradient-to-br from-emerald-500 to-teal-600 overflow-hidden">
+                        <div class="project-carousel absolute inset-0">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop" alt="School Dashboard" class="carousel-image active w-full h-full object-cover transition-all duration-500">
+                            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop" alt="Student Analytics" class="carousel-image w-full h-full object-cover transition-all duration-500 absolute inset-0 opacity-0">
+                            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop" alt="AI Insights" class="carousel-image w-full h-full object-cover transition-all duration-500 absolute inset-0 opacity-0">
+                        </div>
+                        
+                        <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-2">
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors active" data-index="0"></button>
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-index="1"></button>
+                            <button class="carousel-dot w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-index="2"></button>
+                        </div>
+                        
+                        <div class="absolute top-6 left-6">
+                            <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                                🤖 AI • Education
+                            </span>
+                        </div>
+                        
+                        <div class="absolute top-6 right-6">
+                            <span class="bg-warm/90 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-medium">
+                                Case Study Available
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-4">AI-Integrated School ERP</h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Next-generation educational platform with built-in AI capabilities, serving 5,000+ students 
+                            with personalized learning paths, intelligent analytics, and automated administrative workflows.
                         </p>
-                        <div class="text-center mb-8 space-y-2">
-                            <p class="text-neutral-600">
-                                <span class="font-semibold">Location:</span> Toronto, Ontario, Canada
-                            </p>
-                            <p class="text-neutral-600">
-                                <span class="font-semibold">Phone:</span> <a href="tel:+16472728149" class="text-primary hover:text-primary-light">+1 (647) 272-8149</a>
-                            </p>
-                            <p class="text-neutral-600">
-                                <span class="font-semibold">Email:</span> <a href="mailto:dsarpong7.ds@gmail.com" class="text-primary hover:text-primary-light">dsarpong7.ds@gmail.com</a>
-                            </p>
+                        
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="tech-tag bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full text-sm font-medium">Python</span>
+                            <span class="tech-tag bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm font-medium">TensorFlow</span>
+                            <span class="tech-tag bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium">Django</span>
+                            <span class="tech-tag bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-medium">MongoDB</span>
+                        </div>
+                        
+                        <div class="grid grid-cols-3 gap-4 mb-6 p-4 bg-slate-50 rounded-2xl">
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-accent">5K+</div>
+                                <div class="text-xs text-slate-600">Students</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-success">20+</div>
+                                <div class="text-xs text-slate-600">Schools</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="text-2xl font-bold text-warm">85%</div>
+                                <div class="text-xs text-slate-600">AI Accuracy</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <button class="demo-button flex-1 bg-accent hover:bg-blue-600 text-white px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl flex items-center justify-center"
+                                    onclick="openDemo('school-demo')">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                </svg>
+                                AI Demo
+                            </button>
+                            <button class="flex-1 bg-white hover:bg-slate-50 text-slate-800 px-6 py-3 rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl border border-slate-200 flex items-center justify-center"
+                                    onclick="openProjectModal('school-project')">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Case Study
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Other Projects Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- AI Tutoring Platform -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="ai">
+                    <div class="relative h-48 bg-gradient-to-br from-violet-500 to-purple-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=300&fit=crop" alt="AI Tutoring" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-violet-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">🤖 AI Tutoring</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">AI Student Tutoring Platform</h4>
+                    <p class="text-slate-600 text-sm mb-4">GPT-powered personalized learning with adaptive questioning and real-time performance tracking</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-accent">85%</span>
+                        <span class="text-slate-500 text-sm">Performance Improvement</span>
+                    </div>
+                    <button class="w-full bg-accent hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 flex items-center justify-center"
+                            onclick="openDemo('tutoring-demo')">
+                        Try AI Demo
+                    </button>
+                </div>
+                
+                <!-- Booking System -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="saas">
+                    <div class="relative h-48 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554774853-aae0a22c8aa4?w=400&h=300&fit=crop" alt="Booking System" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-blue-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">📅 SaaS Platform</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Multi-Tenant Booking System</h4>
+                    <p class="text-slate-600 text-sm mb-4">Enterprise booking platform with real-time availability, payment processing, and analytics</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-accent">50K+</span>
+                        <span class="text-slate-500 text-sm">Monthly Bookings</span>
+                    </div>
+                    <button class="w-full bg-white hover:bg-slate-50 text-slate-800 px-4 py-2 rounded-lg font-medium transition-all duration-300 border border-slate-200 flex items-center justify-center"
+                            onclick="openProjectModal('booking-project')">
+                        View Gallery
+                    </button>
+                </div>
+                
+                <!-- Mobile Apps -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="mobile">
+                    <div class="relative h-48 bg-gradient-to-br from-pink-500 to-rose-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=300&fit=crop" alt="Mobile Apps" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-pink-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">📱 Mobile Suite</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Healthcare Mobile Apps</h4>
+                    <p class="text-slate-600 text-sm mb-4">15+ cross-platform applications for patient management and healthcare workflows</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-accent">100K+</span>
+                        <span class="text-slate-500 text-sm">Total Downloads</span>
+                    </div>
+                    <button class="w-full bg-accent hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 flex items-center justify-center"
+                            onclick="openProjectModal('mobile-project')">
+                        View Apps
+                    </button>
+                </div>
+                
+                <!-- Security Infrastructure -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="security">
+                    <div class="relative h-48 bg-gradient-to-br from-red-500 to-orange-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=400&h=300&fit=crop" alt="Security Dashboard" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-red-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">🔒 Security Suite</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Zero-Trust Security Infrastructure</h4>
+                    <p class="text-slate-600 text-sm mb-4">Comprehensive security platform with automated threat detection and incident response</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-success">0</span>
+                        <span class="text-slate-500 text-sm">Security Breaches</span>
+                    </div>
+                    <button class="w-full bg-white hover:bg-slate-50 text-slate-800 px-4 py-2 rounded-lg font-medium transition-all duration-300 border border-slate-200 flex items-center justify-center"
+                            onclick="openProjectModal('security-project')">
+                        Security Report
+                    </button>
+                </div>
+                
+                <!-- E-commerce Platform -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="saas">
+                    <div class="relative h-48 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop" alt="E-commerce Platform" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-green-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">🛒 E-commerce</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Multi-Vendor E-commerce</h4>
+                    <p class="text-slate-600 text-sm mb-4">Scalable marketplace platform with vendor management and advanced analytics</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-accent">$2M+</span>
+                        <span class="text-slate-500 text-sm">Transaction Volume</span>
+                    </div>
+                    <button class="w-full bg-accent hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition-all duration-300 flex items-center justify-center"
+                            onclick="openDemo('ecommerce-demo')">
+                        Live Preview
+                    </button>
+                </div>
+                
+                <!-- Dashboard Analytics -->
+                <div class="project-card bg-white rounded-2xl p-6 shadow-lg" data-category="healthcare">
+                    <div class="relative h-48 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" alt="Analytics Dashboard" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-indigo-600/80 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <div class="text-sm font-medium">📊 Analytics Suite</div>
+                        </div>
+                    </div>
+                    <h4 class="text-lg font-semibold text-slate-800 mb-2">Real-Time Analytics Dashboard</h4>
+                    <p class="text-slate-600 text-sm mb-4">Healthcare analytics platform with predictive modeling and real-time insights</p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-2xl font-bold text-accent">1M+</span>
+                        <span class="text-slate-500 text-sm">Data Points/Day</span>
+                    </div>
+                    <button class="w-full bg-white hover:bg-slate-50 text-slate-800 px-4 py-2 rounded-lg font-medium transition-all duration-300 border border-slate-200 flex items-center justify-center"
+                            onclick="openDemo('analytics-demo')">
+                        Interactive Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-4xl lg:text-5xl font-bold gradient-text mb-6">Skills & Expertise</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-xl text-slate-600 max-w-3xl mx-auto">
+                    A comprehensive toolkit for building secure, scalable, and innovative solutions
+                </p>
+            </div>
+            
+            <!-- Skills Categories -->
+            <div class="grid lg:grid-cols-3 gap-8 mb-16">
+                <!-- Cybersecurity -->
+                <div class="bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl p-8 border border-red-100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-red-500 to-orange-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Cybersecurity</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Network Security</span>
+                            <span class="text-red-500 font-bold">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Incident Response</span>
+                            <span class="text-red-500 font-bold">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Vulnerability Assessment</span>
+                            <span class="text-red-500 font-bold">Expert</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- DevOps -->
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 border border-blue-100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">DevOps & Cloud</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Infrastructure as Code</span>
+                            <span class="text-blue-500 font-bold">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">CI/CD Pipelines</span>
+                            <span class="text-blue-500 font-bold">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Container Orchestration</span>
+                            <span class="text-blue-500 font-bold">Advanced</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Development -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 border border-emerald-100">
+                    <div class="w-16 h-16 bg-gradient-to-r from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">Development</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Python & Automation</span>
+                            <span class="text-emerald-500 font-bold">Expert</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">Database Design</span>
+                            <span class="text-emerald-500 font-bold">Advanced</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-slate-700 font-medium">API Development</span>
+                            <span class="text-emerald-500 font-bold">Expert</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tools & Technologies -->
+            <div class="bg-slate-50 rounded-3xl p-8">
+                <h3 class="text-2xl font-bold text-slate-800 mb-8 text-center">Technologies & Tools</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow skill-glow">
+                        <div class="text-2xl mb-2">🐍</div>
+                        <div class="font-medium text-slate-800">Python</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-2">🐳</div>
+                        <div class="font-medium text-slate-800">Docker</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-2">☸️</div>
+                        <div class="font-medium text-slate-800">Kubernetes</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-2">🔒</div>
+                        <div class="font-medium text-slate-800">Wireshark</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-2">⚡</div>
+                        <div class="font-medium text-slate-800">Splunk</div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-4 text-center shadow-sm hover:shadow-md transition-shadow">
+                        <div class="text-2xl mb-2">☁️</div>
+                        <div class="font-medium text-slate-800">AWS</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certifications -->
+            <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white text-center">
+                    <div class="text-3xl mb-3">🛡️</div>
+                    <h4 class="font-bold mb-2">CompTIA Security+</h4>
+                    <p class="text-blue-100 text-sm">Industry Standard</p>
+                </div>
+                <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-2xl p-6 text-white text-center">
+                    <div class="text-3xl mb-3">🔐</div>
+                    <h4 class="font-bold mb-2">Fortinet NSE</h4>
+                    <p class="text-emerald-100 text-sm">Network Security</p>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl p-6 text-white text-center">
+                    <div class="text-3xl mb-3">📊</div>
+                    <h4 class="font-bold mb-2">Google PM</h4>
+                    <p class="text-purple-100 text-sm">Project Management</p>
+                </div>
+                <div class="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white text-center">
+                    <div class="text-3xl mb-3">📈</div>
+                    <h4 class="font-bold mb-2">IBM Data Analytics</h4>
+                    <p class="text-orange-100 text-sm">Professional Cert</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 bg-gradient-to-br from-navy-900 via-navy-800 to-navy-900">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%231e3a8a" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-navy-500/10 rounded-full blur-3xl animate-float"></div>
+            <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-navy-400/10 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute top-1/2 left-1/2 w-64 h-64 bg-navy-300/10 rounded-full blur-3xl animate-float" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <!-- Section Header -->
+            <div class="text-center mb-20">
+                <h2 class="text-4xl lg:text-6xl font-bold text-white mb-6">
+                    Let's Build Something 
+                    <span class="gradient-text bg-gradient-to-r from-navy-400 to-navy-200 bg-clip-text text-transparent">
+                        Extraordinary
+                    </span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-navy-400 to-navy-200 mx-auto mb-8"></div>
+                <p class="text-xl text-ivory-300 max-w-3xl mx-auto leading-relaxed">
+                    Ready to transform your ideas into secure, scalable reality? Let's connect and discuss your next breakthrough project.
+                </p>
+                
+                <!-- Availability Status -->
+                <div class="inline-flex items-center mt-8 bg-white/10 backdrop-blur-sm rounded-full px-6 py-3 border border-white/20">
+                    <div class="availability-indicator text-success font-medium text-white pl-4">
+                        Available for new projects
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid lg:grid-cols-5 gap-12 items-start">
+                <!-- Contact Information -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Contact Methods -->
+                    <div class="space-y-6">
+                        <!-- Email Card -->
+                        <div class="contact-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-14 h-14 bg-gradient-to-r from-navy-500 to-navy-400 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white mb-2">Email Me</h3>
+                                    <p class="text-ivory-300 text-sm mb-3">Get a response within 24 hours</p>
+                                    <a href="mailto:dsarpong7.ds@gmail.com" class="text-navy-300 hover:text-navy-200 transition-colors font-medium">
+                                        dsarpong7.ds@gmail.com
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone Card -->
+                        <div class="contact-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-14 h-14 bg-gradient-to-r from-success to-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white mb-2">Call Me</h3>
+                                    <p class="text-ivory-300 text-sm mb-3">Available Mon-Fri, 9AM-6PM EST</p>
+                                    <a href="tel:+16472728149" class="text-green-400 hover:text-green-300 transition-colors font-medium">
+                                        +1 (647) 272-8149
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Location Card -->
+                        <div class="contact-card bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-14 h-14 bg-gradient-to-r from-navy-600 to-navy-700 rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-white mb-2">Location</h3>
+                                    <p class="text-ivory-300 text-sm mb-3">Open to remote & on-site work</p>
+                                    <p class="text-navy-300 font-medium">Toronto, Ontario, Canada</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Social Links -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                        <h3 class="text-lg font-semibold text-white mb-6">Connect With Me</h3>
+                        <div class="grid grid-cols-2 gap-4">
+                            <a href="https://github.com/danielsarpong" target="_blank" 
+                               class="social-icon bg-white/10 hover:bg-white/20 rounded-xl p-4 flex items-center space-x-3 transition-all duration-300 border border-white/10">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                                <span class="text-white font-medium">GitHub</span>
+                            </a>
+                            
+                            <a href="https://www.linkedin.com/in/sarpongdaniel" target="_blank" 
+                               class="social-icon bg-white/10 hover:bg-white/20 rounded-xl p-4 flex items-center space-x-3 transition-all duration-300 border border-white/10">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                                </svg>
+                                <span class="text-white font-medium">LinkedIn</span>
+                            </a>
+                            
+                            <a href="https://danielsarpong.dev" target="_blank" 
+                               class="social-icon bg-white/10 hover:bg-white/20 rounded-xl p-4 flex items-center space-x-3 transition-all duration-300 border border-white/10">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                                </svg>
+                                <span class="text-white font-medium">Website</span>
+                            </a>
+                            
+                            <a href="#" onclick="downloadResume()" 
+                               class="social-icon bg-gradient-to-r from-navy-500 to-navy-400 hover:from-navy-600 hover:to-navy-500 rounded-xl p-4 flex items-center space-x-3 transition-all duration-300">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                <span class="text-white font-medium">Resume</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Response Timeline -->
+                    <div class="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                        <h3 class="text-lg font-semibold text-white mb-6">Response Timeline</h3>
+                        <div class="space-y-4">
+                            <div class="timeline-item">
+                                <h4 class="text-white font-medium">Initial Response</h4>
+                                <p class="text-ivory-300 text-sm">Within 24 hours</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="text-white font-medium">Project Discussion</h4>
+                                <p class="text-ivory-300 text-sm">1-2 business days</p>
+                            </div>
+                            <div class="timeline-item">
+                                <h4 class="text-white font-medium">Proposal & Quote</h4>
+                                <p class="text-ivory-300 text-sm">3-5 business days</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Contact Form -->
+                <div class="lg:col-span-3">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-3xl p-8 lg:p-10 border border-white/20">
+                        <div class="mb-8">
+                            <h3 class="text-2xl font-bold text-white mb-3">Send Me a Message</h3>
+                            <p class="text-ivory-300">Tell me about your project and let's discuss how I can help bring your vision to life.</p>
                         </div>
                         
                         <form id="contact-form" action="https://formspree.io/f/mwpqbgll" method="POST" class="space-y-6">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                                <div>
-                                    <label for="name" class="block text-sm font-medium text-neutral-700 mb-2">Name</label>
-                                    <input type="text" id="name" name="name" required
-                                        class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                                        placeholder="John Doe">
+                            <!-- Name and Email Row -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="input-group">
+                                    <input type="text" id="name" name="name" required placeholder=" "
+                                        class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-transparent focus:outline-none focus:border-navy-400 transition-all duration-300">
+                                    <label for="name" class="text-ivory-300">Full Name</label>
                                 </div>
-                                <div>
-                                    <label for="email" class="block text-sm font-medium text-neutral-700 mb-2">Email</label>
-                                    <input type="email" id="email" name="email" required
-                                        class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                                        placeholder="john@example.com">
+                                <div class="input-group">
+                                    <input type="email" id="email" name="email" required placeholder=" "
+                                        class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-transparent focus:outline-none focus:border-navy-400 transition-all duration-300">
+                                    <label for="email" class="text-ivory-300">Email Address</label>
                                 </div>
                             </div>
-                            <div>
-                                <label for="subject" class="block text-sm font-medium text-neutral-700 mb-2">Subject</label>
-                                <input type="text" id="subject" name="subject" required
-                                    class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors"
-                                    placeholder="Project Inquiry">
+                            
+                            <!-- Company and Subject Row -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div class="input-group">
+                                    <input type="text" id="company" name="company" placeholder=" "
+                                        class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-transparent focus:outline-none focus:border-navy-400 transition-all duration-300">
+                                    <label for="company" class="text-ivory-300">Company (Optional)</label>
+                                </div>
+                                <div class="input-group">
+                                    <input type="text" id="subject" name="subject" required placeholder=" "
+                                        class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-transparent focus:outline-none focus:border-navy-400 transition-all duration-300">
+                                    <label for="subject" class="text-ivory-300">Subject</label>
+                                </div>
                             </div>
-                            <div>
-                                <label for="message" class="block text-sm font-medium text-neutral-700 mb-2">Message</label>
-                                <textarea id="message" name="message" rows="4" required
-                                    class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent transition-colors resize-none"
-                                    placeholder="Tell me about your project..."></textarea>
+                            
+                            <!-- Message -->
+                            <div class="input-group">
+                                <textarea id="message" name="message" rows="6" required placeholder=" "
+                                    class="w-full px-4 py-4 bg-white/10 border border-white/20 rounded-xl text-white placeholder-transparent focus:outline-none focus:border-navy-400 transition-all duration-300 resize-none"></textarea>
+                                <label for="message" class="text-ivory-300">Tell me about your project</label>
                             </div>
-                            <div class="text-center">
-                                <button type="submit"
-                                    class="px-8 py-3 bg-primary text-white rounded-lg hover:bg-primary-light transition-colors shadow-soft hover:shadow-soft-lg">
-                                    Send Message
-                                </button>
-                            </div>
+                            
+                            <!-- Submit Button -->
+                            <button type="submit" id="submit-btn"
+                                class="submit-button w-full bg-gradient-to-r from-navy-500 to-navy-400 hover:from-navy-600 hover:to-navy-500 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-all duration-300 shadow-xl hover:shadow-2xl transform hover:-translate-y-1 flex items-center justify-center space-x-3">
+                                <span id="submit-text">Send Message</span>
+                                <svg id="submit-icon" class="w-6 h-6 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                                <div id="submit-loader" class="loader hidden"></div>
+                            </button>
+                            
+                            <!-- Form Info -->
+                            <p class="text-ivory-400 text-sm text-center">
+                                🔒 Your information is secure and will never be shared with third parties.
+                            </p>
                         </form>
-                        
-                        <!-- Social Links -->
-                        <div class="mt-8 pt-8 border-t border-neutral-200">
-                            <p class="text-center text-neutral-600 mb-4">Or connect with me on:</p>
-                            <div class="flex justify-center space-x-4">
-                                <a href="https://github.com/danielsarpong" target="_blank" class="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="GitHub">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <title>GitHub</title>
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                                    </svg>
-                                </a>
-                                <a href="https://www.linkedin.com/in/sarpongdaniel" target="_blank" class="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="LinkedIn">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <title>LinkedIn</title>
-                                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                                    </svg>
-                                </a>
-                                <a href="https://danielsarpong.dev" class="w-10 h-10 bg-neutral-100 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-colors" aria-label="Portfolio">
-                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                                        <title>Website</title>
-                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-                                    </svg>
-                                </a>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
-        </section>
         </div>
-    </main>
-    
+    </section>
+
+    <!-- Success Notification -->
+    <div id="success-notification" class="notification fixed top-6 right-6 z-50 bg-gradient-to-r from-success to-emerald-500 text-white px-6 py-4 rounded-xl shadow-xl">
+        <div class="flex items-center space-x-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <div>
+                <div class="font-semibold">Message Sent Successfully!</div>
+                <div class="text-sm opacity-90">I'll get back to you within 24 hours.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Error Notification -->
+    <div id="error-notification" class="notification fixed top-6 right-6 z-50 bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-4 rounded-xl shadow-xl">
+        <div class="flex items-center space-x-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <div>
+                <div class="font-semibold">Oops! Something went wrong.</div>
+                <div class="text-sm opacity-90">Please try again or contact me directly.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Project Detail Modal -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="modal-content bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+                <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex justify-between items-center">
+                    <h3 id="modal-title" class="text-2xl font-bold text-slate-800">Project Details</h3>
+                    <button onclick="closeModal()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-content" class="p-6">
+                    <!-- Content will be dynamically inserted -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demo-modal" class="fixed inset-0 z-50 hidden">
+        <div class="modal-backdrop absolute inset-0" onclick="closeDemoModal()"></div>
+        <div class="relative z-10 flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-3xl max-w-6xl w-full max-h-[90vh] overflow-hidden">
+                <div class="sticky top-0 bg-white border-b border-slate-200 p-6 flex justify-between items-center">
+                    <h3 id="demo-title" class="text-2xl font-bold text-slate-800">Live Demo</h3>
+                    <button onclick="closeDemoModal()" class="w-10 h-10 bg-slate-100 hover:bg-slate-200 rounded-full flex items-center justify-center transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+                <div id="demo-content" class="h-[600px]">
+                    <!-- Demo iframe or content will be inserted -->
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer -->
-    <footer class="bg-neutral-50 border-t border-neutral-200 py-8 md:py-12">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto text-center">
-                <p class="text-neutral-600 mb-2">© 2024 Daniel Sarpong. All rights reserved.</p>
-                <p class="text-sm text-neutral-600">DevOps Engineer | Cybersecurity Specialist | Dashboard Architect</p>
+    <footer class="bg-slate-800 border-t border-slate-700 py-12">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center text-slate-400">
+                <p class="mb-2">© 2024 Daniel Sarpong. All rights reserved.</p>
+                <p class="text-sm">DevOps Engineer • Cybersecurity Specialist • Dashboard Architect</p>
             </div>
         </div>
     </footer>
-    
-    <!-- Scripts -->
-    <script src="js/main.js"></script>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Active Navigation Highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        function highlightActiveSection() {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('text-accent', 'font-semibold');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-accent', 'font-semibold');
+                }
+            });
+        }
+        
+        window.addEventListener('scroll', highlightActiveSection);
+        
+        // Form Submission
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const button = this.querySelector('button[type="submit"]');
+            const originalText = button.textContent;
+            
+            button.textContent = 'Sending...';
+            button.disabled = true;
+            
+            try {
+                const response = await fetch(this.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    button.textContent = 'Message Sent!';
+                    button.classList.add('bg-success');
+                    this.reset();
+                    
+                    setTimeout(() => {
+                        button.textContent = originalText;
+                        button.classList.remove('bg-success');
+                        button.disabled = false;
+                    }, 3000);
+                } else {
+                    throw new Error('Failed to send message');
+                }
+            } catch (error) {
+                button.textContent = 'Error - Try Again';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 3000);
+            }
+        });
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.querySelectorAll('section > div').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+            observer.observe(el);
+        });
+        
+        // Project data
+        const projectData = {
+            'emr-project': {
+                title: 'Comprehensive EMR System',
+                images: [
+                    'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1551601651-2a8555f1a136?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1504813184591-01572f98c85f?w=800&h=600&fit=crop'
+                ],
+                description: 'A comprehensive Electronic Medical Records system built for modern healthcare practices.',
+                features: [
+                    'Real-time patient monitoring dashboard',
+                    'HIPAA-compliant data management',
+                    'Predictive health analytics',
+                    'Automated appointment scheduling',
+                    'Multi-provider collaboration tools',
+                    'Mobile-first responsive design'
+                ],
+                technologies: ['React', 'Node.js', 'PostgreSQL', 'Redis', 'AWS', 'Docker'],
+                metrics: {
+                    'Patients Served': '10,000+',
+                    'System Uptime': '99.9%',
+                    'Response Time': '<200ms',
+                    'Data Security': 'HIPAA Compliant'
+                }
+            },
+            'school-project': {
+                title: 'AI-Integrated School ERP',
+                images: [
+                    'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&h=600&fit=crop'
+                ],
+                description: 'Revolutionary educational platform with AI-powered insights and automation.',
+                features: [
+                    'AI-powered student performance prediction',
+                    'Automated attendance tracking',
+                    'Personalized learning recommendations',
+                    'Parent-teacher communication portal',
+                    'Financial management system',
+                    'Real-time analytics dashboard'
+                ],
+                technologies: ['Python', 'TensorFlow', 'Django', 'MongoDB', 'React', 'Docker'],
+                metrics: {
+                    'Students Served': '5,000+',
+                    'Schools Using': '20+',
+                    'AI Accuracy': '85%',
+                    'Efficiency Gain': '60%'
+                }
+            },
+            'mobile-project': {
+                title: 'Healthcare Mobile App Suite',
+                images: [
+                    'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=400&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=400&h=600&fit=crop'
+                ],
+                description: 'Comprehensive suite of mobile applications for healthcare management.',
+                features: [
+                    'Patient record management',
+                    'Telemedicine integration',
+                    'Appointment scheduling',
+                    'Prescription management',
+                    'Health monitoring tools',
+                    'Offline functionality'
+                ],
+                technologies: ['React Native', 'Flutter', 'Firebase', 'GraphQL', 'AWS'],
+                metrics: {
+                    'Total Downloads': '100,000+',
+                    'Active Users': '25,000+',
+                    'App Store Rating': '4.8/5',
+                    'Platforms': 'iOS & Android'
+                }
+            }
+        };
+
+        // Demo data
+        const demoData = {
+            'emr-demo': {
+                title: 'EMR System - Live Demo',
+                url: 'https://demo.emr-system.com', // Replace with actual demo URL
+                description: 'Experience the full EMR system with sample patient data'
+            },
+            'school-demo': {
+                title: 'AI School ERP - Interactive Demo',
+                url: 'https://demo.school-erp.com', // Replace with actual demo URL
+                description: 'See AI-powered insights in action with real school data'
+            },
+            'tutoring-demo': {
+                title: 'AI Tutoring Platform',
+                url: 'https://demo.ai-tutor.com', // Replace with actual demo URL
+                description: 'Try the AI tutoring system with sample questions'
+            }
+        };
+
+        // Carousel functionality
+        function initCarousels() {
+            document.querySelectorAll('.project-carousel').forEach(carousel => {
+                const images = carousel.querySelectorAll('.carousel-image');
+                const dots = carousel.parentElement.querySelectorAll('.carousel-dot');
+                let currentIndex = 0;
+
+                function showImage(index) {
+                    images.forEach((img, i) => {
+                        img.classList.toggle('opacity-0', i !== index);
+                        img.classList.toggle('active', i === index);
+                    });
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === index);
+                        dot.classList.toggle('bg-white', i === index);
+                        dot.classList.toggle('bg-white/50', i !== index);
+                    });
+                }
+
+                dots.forEach((dot, index) => {
+                    dot.addEventListener('click', () => {
+                        currentIndex = index;
+                        showImage(currentIndex);
+                    });
+                });
+
+                // Auto-advance carousel
+                setInterval(() => {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showImage(currentIndex);
+                }, 5000);
+            });
+        }
+
+        // Filter functionality
+        function initFilters() {
+            const filterButtons = document.querySelectorAll('.filter-button');
+            const projectCards = document.querySelectorAll('.project-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const filter = button.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    // Filter projects
+                    projectCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            card.style.display = 'block';
+                            card.classList.add('animate-slide-in');
+                        } else {
+                            card.style.display = 'none';
+                            card.classList.remove('animate-slide-in');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Modal functions
+        function openProjectModal(projectId) {
+            const modal = document.getElementById('project-modal');
+            const project = projectData[projectId];
+            
+            if (!project) return;
+
+            document.getElementById('modal-title').textContent = project.title;
+            
+            const content = `
+                <div class="space-y-8">
+                    <!-- Image Gallery -->
+                    <div class="image-gallery">
+                        ${project.images.map(img => `
+                            <img src="${img}" alt="${project.title}" 
+                                 class="gallery-image rounded-xl" 
+                                 onclick="openImageModal('${img}')">
+                        `).join('')}
+                    </div>
+                    
+                    <!-- Description -->
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Project Overview</h4>
+                        <p class="text-slate-600 leading-relaxed">${project.description}</p>
+                    </div>
+                    
+                    <!-- Features -->
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Key Features</h4>
+                        <div class="grid md:grid-cols-2 gap-3">
+                            ${project.features.map(feature => `
+                                <div class="flex items-center space-x-3">
+                                    <svg class="w-5 h-5 text-success flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path>
+                                    </svg>
+                                    <span class="text-slate-700">${feature}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Technologies -->
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Technologies Used</h4>
+                        <div class="flex flex-wrap gap-2">
+                            ${project.technologies.map(tech => `
+                                <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">${tech}</span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <!-- Metrics -->
+                    <div>
+                        <h4 class="text-xl font-semibold mb-4">Project Impact</h4>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            ${Object.entries(project.metrics).map(([key, value]) => `
+                                <div class="text-center p-4 bg-slate-50 rounded-xl">
+                                    <div class="text-2xl font-bold text-accent mb-1">${value}</div>
+                                    <div class="text-sm text-slate-600">${key}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('modal-content').innerHTML = content;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function openDemo(demoId) {
+            const modal = document.getElementById('demo-modal');
+            const demo = demoData[demoId];
+            
+            if (!demo) {
+                // If no demo URL, show a placeholder
+                document.getElementById('demo-title').textContent = 'Demo Coming Soon';
+                document.getElementById('demo-content').innerHTML = `
+                    <div class="flex items-center justify-center h-full bg-slate-50">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4">🚀</div>
+                            <h3 class="text-2xl font-bold text-slate-800 mb-2">Demo Coming Soon</h3>
+                            <p class="text-slate-600 mb-6">This interactive demo is currently being prepared. Contact me for a personalized walkthrough!</p>
+                            <button onclick="closeDemoModal()" class="bg-accent text-white px-6 py-3 rounded-xl font-medium">
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                document.getElementById('demo-title').textContent = demo.title;
+                document.getElementById('demo-content').innerHTML = `
+                    <iframe src="${demo.url}" class="w-full h-full border-none"></iframe>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('project-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demo-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Initialize interactive features on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initCarousels();
+            initFilters();
+        });
+
+        // Close modals on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeDemoModal();
+            }
+        });
+        
+        // Enhanced Contact Form Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form submission handler
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    
+                    const form = this;
+                    const submitBtn = document.getElementById('submit-btn');
+                    const submitText = document.getElementById('submit-text');
+                    const submitIcon = document.getElementById('submit-icon');
+                    const submitLoader = document.getElementById('submit-loader');
+                    
+                    // Update button state
+                    submitBtn.disabled = true;
+                    submitText.textContent = 'Sending...';
+                    submitIcon.classList.add('hidden');
+                    submitLoader.classList.remove('hidden');
+                    
+                    try {
+                        const formData = new FormData(form);
+                        
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            body: formData,
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        });
+                        
+                        if (response.ok) {
+                            // Success
+                            showNotification('success');
+                            form.reset();
+                            
+                            // Success state
+                            submitText.textContent = 'Message Sent!';
+                            submitBtn.classList.remove('from-navy-500', 'to-navy-400');
+                            submitBtn.classList.add('from-green-500', 'to-emerald-500');
+                            
+                            setTimeout(() => {
+                                resetButton();
+                            }, 3000);
+                        } else {
+                            throw new Error('Network response was not ok');
+                        }
+                    } catch (error) {
+                        // Error
+                        showNotification('error');
+                        
+                        // Error state
+                        submitText.textContent = 'Try Again';
+                        submitBtn.classList.remove('from-navy-500', 'to-navy-400');
+                        submitBtn.classList.add('from-red-500', 'to-pink-500');
+                        
+                        setTimeout(() => {
+                            resetButton();
+                        }, 3000);
+                    }
+                    
+                    function resetButton() {
+                        submitBtn.disabled = false;
+                        submitText.textContent = 'Send Message';
+                        submitIcon.classList.remove('hidden');
+                        submitLoader.classList.add('hidden');
+                        submitBtn.classList.remove('from-green-500', 'to-emerald-500', 'from-red-500', 'to-pink-500');
+                        submitBtn.classList.add('from-navy-500', 'to-navy-400');
+                    }
+                });
+            }
+            
+            // Auto-resize textarea
+            const textarea = document.getElementById('message');
+            if (textarea) {
+                textarea.addEventListener('input', function() {
+                    this.style.height = 'auto';
+                    this.style.height = this.scrollHeight + 'px';
+                });
+            }
+            
+            // Form validation feedback
+            const inputs = document.querySelectorAll('input[required], textarea[required]');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    if (this.validity.valid) {
+                        this.classList.remove('border-red-400');
+                        this.classList.add('border-green-400');
+                    } else {
+                        this.classList.remove('border-green-400');
+                        this.classList.add('border-red-400');
+                    }
+                });
+            });
+            
+            // Real-time character count for message
+            const messageInput = document.getElementById('message');
+            if (messageInput) {
+                const charCount = document.createElement('div');
+                charCount.className = 'text-ivory-400 text-sm text-right mt-2';
+                messageInput.parentNode.appendChild(charCount);
+                
+                messageInput.addEventListener('input', function() {
+                    const count = this.value.length;
+                    charCount.textContent = `${count}/1000 characters`;
+                    
+                    if (count > 800) {
+                        charCount.classList.add('text-yellow-400');
+                    } else {
+                        charCount.classList.remove('text-yellow-400');
+                    }
+                    
+                    if (count > 1000) {
+                        charCount.classList.add('text-red-400');
+                        this.value = this.value.substring(0, 1000);
+                    } else {
+                        charCount.classList.remove('text-red-400');
+                    }
+                });
+                
+                // Initialize character count
+                messageInput.dispatchEvent(new Event('input'));
+            }
+            
+            // Observe contact cards for animations
+            const contactCards = document.querySelectorAll('.contact-card');
+            contactCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(card);
+            });
+        });
+        
+        // Notification system
+        function showNotification(type) {
+            const notification = document.getElementById(type + '-notification');
+            if (notification) {
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 5000);
+            }
+        }
+        
+        // Download resume function
+        function downloadResume() {
+            // Replace with your actual resume URL
+            const resumeUrl = '/assets/resume.pdf';
+            const link = document.createElement('a');
+            link.href = resumeUrl;
+            link.download = 'Daniel_Sarpong_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    </script>
 </body>
 </html>
